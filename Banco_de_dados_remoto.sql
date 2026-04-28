@@ -16,7 +16,7 @@ Fk_id_produtos int,
 foreign key (Fk_id_produtos) references Produtos (Id_produtos),
 Fk_os int (11),
 foreign key (Fk_os) references vendas (os),
-Quantidade int  
+Quantidade int   
 );
 
 insert into Produtos(Nome_produtos,Preco,Dia_cadastro,Quantidade_estoque,Fk_cnpj)
@@ -24,6 +24,8 @@ insert into Produtos(Nome_produtos,Preco,Dia_cadastro,Quantidade_estoque,Fk_cnpj
  #selecionando tabela
 select*from Produtos;
 select Quantidade;
+
+drop table os_produtos
 
 #mudando a função do atributo
 update Produtos set Dia_cadastro = now()
