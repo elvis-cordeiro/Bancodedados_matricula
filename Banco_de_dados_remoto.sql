@@ -11,13 +11,19 @@ Fk_cnpj char (14),
 foreign	key (Fk_cnpj) references loja (cnpj)
 );
 
+create table os_produtos (
+Fk_id_produtos int,
+foreign key (Fk_id_produtos) references Produtos (Id_produtos),
+Fk_os int (11),
+foreign key (Fk_os) references vendas (os),
+Quantidade int  
+);
 
 insert into Produtos(Nome_produtos,Preco,Dia_cadastro,Quantidade_estoque,Fk_cnpj)
- values ("Teclado",54, now(),16,12345678910120);
+ values ("Fonte de alimentação",89, now(),22,12345678910120);
  #selecionando tabela
 select*from Produtos;
-describe Produtos;
-select Nome_produtos,Preco,Dia_cadastro,Quantidade_estoque,Fk_cnpj;
+select Quantidade;
 
 #mudando a função do atributo
 update Produtos set Dia_cadastro = now()
